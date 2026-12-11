@@ -52,9 +52,9 @@ def make_fig1():
     # Standing bound: sqrt(2) * 2.018? No, standing ARR-2026-60WTENCYA59E2A0T has 2.855*sqrt(k) asymptotic
     pref_new = 2.1968 * np.sqrt(ik_opt / ks)
     pref_p2 = 2.1968 * np.sqrt(ik_p2 / ks)
-    ax2.semilogx(ks, pref_p2, color="#d95f02", ls="--", lw=1.6, label=r"Fixed $p=2$ ($\to 3.107$)")
-    ax2.semilogx(ks, pref_new, color="#1b4f72", lw=2.0, label=r"Optimal $p^*(k)$ ($\to 2.1968$)")
-    ax2.axhline(2.855, color="#b2182b", ls=":", lw=1.5, label=r"Standing record ($2.855$)")
+    ax2.semilogx(ks, pref_p2, color="#d95f02", ls="--", lw=1.6, label=r"Ball-Beta $p=2$ ($\to 3.107$)")
+    ax2.semilogx(ks, pref_new, color="#1b4f72", lw=2.0, label=r"Optimal Ball-Beta $p^*(k)$ ($\to 2.1968$)")
+    ax2.axhline(2.855, color="#b2182b", ls=":", lw=1.5, label=r"Standing Dirichlet ($2.855$)")
     ax2.axhline(2.1968, color="#1b7837", ls="-.", lw=1.1, label=r"New limit $2.1968$ ($-23\%$)")
     # Mark certified finite-k points K_2/sqrt(2), K_3/sqrt(3), K_4/sqrt(4)
     fk = np.array([2, 3, 4])
@@ -154,7 +154,7 @@ def make_fig3():
         P12 = clip_poly_np(P12, nx, ny, 2.5)
 
     ax1.add_patch(Polygon(H, closed=True, facecolor="#fee0b6", edgecolor="#d95f02", lw=1.7, alpha=0.65,
-                          label=r"$H_{9/2,16/5}$ ($3 \mid q$, $\alpha \leq 0.356$)"))
+                          label=r"$H_{9/4,16/5}$ ($3 \mid q$, $\alpha \leq 0.356$)"))
     ax1.add_patch(Polygon(P12, closed=True, facecolor="#d1e5f0", edgecolor="#1b4f72", lw=1.7, alpha=0.60,
                           label=r"$P_{12}(5/2)$ (odd $q \geq 5$, $\alpha \leq 0.360$)"))
     th = np.linspace(0, 2 * math.pi, 300)
