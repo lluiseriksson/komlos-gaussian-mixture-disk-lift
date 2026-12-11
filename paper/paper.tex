@@ -15,7 +15,7 @@
   linkcolor=blue!60!black,
   citecolor=green!45!black,
   urlcolor=blue!70!black,
-  pdftitle={Sharp Komlos Constants in l_inf^m(l_2^k) and All-Roots-of-Unity Discrepancy},
+  pdftitle={Improved Explicit Komlos Constants in l_inf^m(l_2^k) and All-Roots-of-Unity Discrepancy},
   pdfauthor={Lluis Eriksson}
 }
 
@@ -40,7 +40,7 @@
 
 \pdfstringdefDisableCommands{\def\Q{Q}\def\le{<=}\def\ge{>=}\def\textbf#1{#1}}
 
-\title{\textbf{Sharp Koml\'os Constants in $\ell_\infty^m(\ell_2^k)$ and All-Roots-of-Unity Discrepancy via Radial-Slice Fubini Identities, Positive Gaussian Mixtures, and Exact-$\Q$ Convex Avoidance}}
+\title{\textbf{Improved Explicit Koml\'os Constants in $\ell_\infty^m(\ell_2^k)$ and All-Roots-of-Unity Discrepancy via Radial-Slice Fubini Identities, Positive Gaussian Mixtures, and Exact-$\Q$ Convex Avoidance}}
 
 \author{Llu\'is Eriksson\\
 \small Eriksson Lab --- Sovereign Open Mathematical Research\\
@@ -52,7 +52,7 @@
 \maketitle
 
 \begin{abstract}
-We establish unconditionally certified, sharp dimension-free upper bounds for block-Euclidean $\ell_\infty^m(\ell_2^k)$ Koml\'os vector balancing and uniform $q$-th roots-of-unity discrepancy $\Udisc_q(C)$ across all integers $q \ge 2$ (sharpening Open Problem~2 of Guillen--Kobzar \cite{GuillenKobzar2026} and resolving all three quantitative open problems of the Ball-Beta disk-lift framework \cite{ARR60WT}).
+We establish unconditionally certified, improved dimension-free upper bounds for block-Euclidean $\ell_\infty^m(\ell_2^k)$ Koml\'os vector balancing and uniform $q$-th roots-of-unity discrepancy $\Udisc_q(C)$ across all integers $q \ge 2$ (sharpening Open Problem~2 of Guillen--Kobzar \cite{GuillenKobzar2026} and advancing the three quantitative problems of the Ball-Beta disk-lift framework \cite{ARR60WT}).
 
 First, for the $k$-dimensional Ball-Beta density $q_k^{(p)}(w) \propto (1-|w|^2)^p\one_{|w|<1}$ ($p>1$), we prove an exact radial-slice Fubini identity expressing its Fourier-overlap kernel $A_\delta^{(k,p)}(\xi)$ as a $\mathrm{Beta}(p+\frac{3}{2},\frac{k-1}{2})$ mixture of the one-dimensional kernel $A_{\delta/R}^{(1,p)}(\xi)$, with exact Fisher cancellation $I_1(p)\E[R^{-2}] = I_k(p) = \frac{p(k+2p)}{p-1}$. Minimizing $I_k(p)$ gives $p^*(k) = 1+\sqrt{1+k/2}$ with $I_k(p^*(k)) = (\sqrt{k+2}+\sqrt{2})^2 \sim k$. For every $k \ge 7$ (where $p^*(k) > 3$), an explicit Fubini-moment derivation shows that all three fourth-order Taylor surplus coefficients $\Delta_0, \Delta_2, \Delta_4$ of $A_\delta^{(k,p)}(\xi) - \exp(-\frac{I_k(p)}{8}(1+4\xi^2)\delta^2)$ are strictly positive at $p^*(k)$. Using Beta concentration of $R$ in the Fubini mixture together with dominated convergence and Fatou's lemma, we prove $\limsup_{k\to\infty} K_{\ell_\infty^m(\ell_2^k)}/\sqrt{k} \le 2.1968$, improving the standing Dirichlet ground-state bound $2.855$ \cite{ARR60WT} by $23\%$. We also derive the exact closed-form expression for the four-dimensional Hellinger affinity $H_4^{(2)}(2\sin\phi)$ and certify sharp upper and lower Gaussian envelopes on $[0,1]$.
 
@@ -96,7 +96,7 @@ All bounds in this paper enter through the following reduction established in \c
 Let $d \in \{1, 2\}$, let $\Omega \subset \R^d$ be a compact convex body with barycenter $0$ containing a finite color set $S \subset S^{d-1}$, and define its convex-avoidance ratio
 \[
   \alpha(\Omega, S) \;:=\; \sup\left\{\frac{\mathrm{Vol}_d(\Omega \cap \bigcap_{s\in S} H_s)}{\mathrm{Vol}_d(\Omega)}
-  \;:\; H_s = \{x \in \R^d : n_s \cdot x \le n_s \cdot s\},\; n_s \in \R^d \setminus \{0\}\right\}.
+  \;:\; H_s = \{x \in \R^d : n_s \cdot x < n_s \cdot s\},\; n_s \in \R^d \setminus \{0\}\right\}.
 \]
 Let $q$ be a compactly supported radial probability density on the unit ball $B_2^k$ ($k \ge d$), with total-variation shift overlap $\mathrm{OV}(q, v) := \int_{\R^k} \min(q(w), q(w+v))\,dw$ (which depends only on $|v|$).
 \begin{enumerate}[label=(\roman*), leftmargin=*, itemsep=2pt]
@@ -116,7 +116,7 @@ Let $q$ be a compactly supported radial probability density on the unit ball $B_
 Moreover, the same conclusion holds if $\mathrm{OV}(q, (X-Y)/C)$ is replaced by any tensor-multiplicative lower bound $\Phi(|X-Y|/C)$ satisfying $\mathrm{OV}(\bigotimes_{i=1}^m q(\cdot/C)C^{-k}, v) \ge \Phi(\|v\|_2/C)$ for all $v = (v_1,\dots,v_m) \in (\R^k)^m$.
 \end{lemma}
 \begin{proof}
-We give the complete self-contained proof (following the fiber-epigraph induction of \cite{GFL2026,ARR60WT}) using only the classical Brunn--Minkowski inequality and Fubini's theorem. First, by appending an auxiliary coordinate $m+1$ with block vector $\sqrt{1 - \sum_{i=1}^m \|A_{i,j}\|_2^2}\,e_1$ to each column $j$ (which can only increase $\max_i \|\sum_j s_j A_{i,j}\|_2$), we may assume without loss of generality that every column has exact unit norm $\sum_{i=1}^m \|A_{i,j}\|_2^2 = 1$, so the linear map $u_j : \R^d \to (\R^k)^m$ defined by $u_j(s) = (s A_{i,j})_{i=1}^m$ (real scalar multiplication for $d=1$; complex multiplication in $\R^2 \cong \C$ for $d=2$) satisfies $\|u_j(s)\|_2 = |s|$ identically.
+We give the complete self-contained proof (following the fiber-epigraph induction of \cite{GFL2026,ARR60WT}) using only the classical Brunn--Minkowski inequality and Fubini's theorem. First, by appending an auxiliary block coordinate $m+1$ with entry $\sqrt{1 - \sum_{i=1}^m \|A_{i,j}\|_2^2}\,e_1$ to each column $j$ (which cannot decrease $\max_i \|\sum_j s_j A_{i,j}\|_2$), we may assume without loss of generality that every column satisfies $\sum_{i=1}^m \|A_{i,j}\|_2^2 = 1$, so the linear map $u_j : \R^d \to (\R^k)^m$ defined by $u_j(s) = (s A_{i,j})_{i=1}^m$ (real scaling for $d=1$; complex multiplication in $\R^2 \cong \C$ for $d=2$) satisfies $\|u_j(s)\|_2 = |s|$ identically.
 
 Let $p(x) := \prod_{i=1}^m C^{-k} q(x_i/C)$ on $K_0 := (C B_2^k)^m \subset \R^{mk}$. Since $q(w) \propto (1-|w|^2)^p \one_{|w|<1}$ is even and log-concave, its epigraph $C_0 := \{(x, z) \in K_0 \times \R : z > -\log p(x)\}$ is open and convex, has finite positive mass $\nu_0(C_0) = \int_{K_0} p(x)\,dx = 1$ under $d\nu_0(x,z) := e^{-z}\,dx\,dz$, has $x$-barycenter $0$, and satisfies
 \[
@@ -346,16 +346,32 @@ Moreover, by $1 - s \le e^{-s}$, the integrand is uniformly dominated by the int
   \frac{e^{-\tau^2/8}}{\sqrt{2\pi}}\int_{-\infty}^\infty e^{-u^2/2}\cos(\xi \tau u)\,du
   = \exp\!\left(-\frac{1+4\xi^2}{8}\,\tau^2\right).
 \]
-Since $|A_\eta^{(1,p)}(\xi)| \le 1$, passing to any subsequence along which $\sqrt{k}\,R_k^2 \to \sqrt{2}$ a.s.\ and applying Bounded Convergence in \eqref{eq:fubini} proves $A_{\tau/\sqrt{k}}^{(k, p^*(k))}(\xi) \to \exp(-\frac{1+4\xi^2}{8}\tau^2)$ pointwise for every $(\tau, \xi) \in [0, 6/C]\times[-\Xi_0, \Xi_0]$. By Theorem~\ref{thm:hessian}, the family $(\tau, \xi) \mapsto A_{\tau/\sqrt{k}}^{(k, p^*(k))}(\xi)$ has uniformly bounded first and second derivatives on the compact rectangle $[0, 6/C]\times[-\Xi_0, \Xi_0]$ (since $I_k(p^*(k))/k \to 1$); hence by Arzel\`a--Ascoli the convergence is \emph{uniform} on $[0, 6/C]\times[-\Xi_0, \Xi_0]$.
+Since $|A_\eta^{(1,p)}(\xi)| \le 1$, passing to any subsequence along which $\sqrt{k}\,R_k^2 \to \sqrt{2}$ a.s.\ and applying Bounded Convergence in \eqref{eq:fubini} proves $A_{\tau/\sqrt{k}}^{(k, p^*(k))}(\xi) \to \exp(-\frac{1+4\xi^2}{8}\tau^2)$ pointwise on $[0, 6/C]\times[-\Xi_0, \Xi_0]$. Moreover, by Theorem~\ref{thm:hessian} (valid for all $p \ge 2$, and here $p^*(k) > 2$), both first partial derivatives are uniformly bounded on $[0, 6/C]\times[-\Xi_0, \Xi_0]$:
+\[
+  \left|\partial_\tau A_{\tau/\sqrt{k}}^{(k,p^*(k))}(\xi)\right| \le \sqrt{\frac{I_k(p^*(k))}{k}\cdot\frac{1+4\Xi_0^2}{4}},
+  \qquad
+  \left|\partial_\xi A_{\tau/\sqrt{k}}^{(k,p^*(k))}(\xi)\right| \le \sqrt{\frac{I_k(p^*(k))}{k}}\,\frac{6}{C},
+\]
+with $I_k(p^*(k))/k \to 1$. Hence by Arzel\`a--Ascoli the convergence is \emph{uniform} on $[0, 6/C]\times[-\Xi_0, \Xi_0]$.
 
 We now establish the \emph{tensorized} lower bound over arbitrary $m \ge 1$ and arbitrary unit-norm block splits $v = (v_1,\dots,v_m) \in (\R^k)^m$ with $\sum_{i=1}^m |v_i|^2 = t^2$ (set $\delta_i := |v_i|/(C\sqrt{k})$, so $\sum_{i=1}^m \delta_i^2 = \frac{t^2}{C^2 k}$). Fix $\varepsilon \in (0, 1/2)$ and $\Xi_0 > 0$, and let $X_i := \frac{I_k(p^*(k))}{8}(1+4\xi^2)\delta_i^2$.
 \begin{enumerate}[label=(\arabic*), leftmargin=*, itemsep=2pt]
-  \item \emph{Universal Plancherel small-block bound:} Writing $A_{\delta_i}^{(k,p)}(\xi) = \operatorname{Re}\langle \psi_\xi, \tau_{\delta_i e_1}\psi_\xi\rangle_{L^2} = \int_{\R^k} |\widehat{\psi_\xi}(\omega)|^2 \cos(\delta_i \omega_1)\,d\omega$ (where $|\widehat{\psi_\xi}(\omega)|^2\,d\omega$ is a probability measure on $\R^k$ with $\int \omega_1^2|\widehat{\psi_\xi}(\omega)|^2\,d\omega = \|\partial_1\psi_\xi\|_{L^2}^2 = \frac{I_k(p)}{4}(1+4\xi^2)$) and using $\cos x \ge 1 - x^2/2$ for all $x \in \R$ gives $A_{\delta_i}^{(k,p)}(\xi) \ge 1 - X_i$ universally. Setting $\varepsilon_0 := \frac{\varepsilon}{1+\varepsilon}$, every $X \in [0, \varepsilon_0]$ satisfies $e^{-(1+\varepsilon)X} \le 1 - (1+\varepsilon)X + \frac{(1+\varepsilon)^2}{2}X^2 \le 1 - X$. Thus, letting $S_{\mathrm{small}} := \{i : X_i \le \varepsilon_0\}$, we obtain unconditionally for arbitrarily many small blocks:
+  \item \emph{Universal Plancherel small-block bound:} Writing
+  \[
+    A_{\delta_i}^{(k,p)}(\xi)
+    = \operatorname{Re}\langle \psi_\xi, \tau_{\delta_i e_1}\psi_\xi\rangle_{L^2}
+    = \int_{\R^k} |\widehat{\psi_\xi}(\omega)|^2 \cos(\delta_i \omega_1)\,d\omega
+  \]
+  (where $|\widehat{\psi_\xi}(\omega)|^2\,d\omega$ is a probability measure with second moment $\int \omega_1^2|\widehat{\psi_\xi}(\omega)|^2\,d\omega = \|\partial_1\psi_\xi\|_{L^2}^2 = \frac{I_k(p)}{4}(1+4\xi^2)$) and using $\cos x \ge 1 - x^2/2$ gives $A_{\delta_i}^{(k,p)}(\xi) \ge 1 - X_i$ universally. Setting $\varepsilon_0 := \frac{\varepsilon}{1+\varepsilon}$, every $X \in [0, \varepsilon_0]$ satisfies $e^{-(1+\varepsilon)X} \le 1 - (1+\varepsilon)X + \frac{(1+\varepsilon)^2}{2}X^2 \le 1 - X$. Thus, for $S_{\mathrm{small}} := \{i : X_i \le \varepsilon_0\}$, we obtain unconditionally for arbitrarily many small blocks:
   \[
     \prod_{i \in S_{\mathrm{small}}} A_{\delta_i}^{(k,p^*(k))}(\xi)
     \;\ge\; \exp\!\left(-(1+\varepsilon)\sum_{i \in S_{\mathrm{small}}} X_i\right).
   \]
-  \item \emph{Uniformly bounded number of large blocks:} For $S_{\mathrm{large}} := \{i : X_i > \varepsilon_0\}$, since $\sum_{i=1}^m X_i = \frac{I_k(p^*(k))}{k}\frac{(1+4\xi^2)t^2}{8C^2} \le M(\Xi_0)$ (for a constant $M(\Xi_0)$ independent of $m$ and $k \ge 1$), we have $|S_{\mathrm{large}}| \le N_{\max} := \lfloor M(\Xi_0)/\varepsilon_0 \rfloor$, independent of $m$ and $k$. Since $\exp(-\frac{1+4\xi^2}{8}\tau^2)$ is strictly positive on $[0, 6/C]\times[-\Xi_0,\Xi_0]$, the uniform convergence above yields $k_0(\varepsilon, \Xi_0)$ such that for all $k \ge k_0$ and all $(\tau, \xi) \in [0, 6/C]\times[-\Xi_0,\Xi_0]$,
+  \item \emph{Uniformly bounded number of large blocks:} For $S_{\mathrm{large}} := \{i : X_i > \varepsilon_0\}$, since
+  \[
+    \sum_{i=1}^m X_i = \frac{I_k(p^*(k))}{k}\cdot\frac{(1+4\xi^2)t^2}{8C^2} \;\le\; M(\Xi_0)
+  \]
+  for a constant $M(\Xi_0)$ independent of $m$ and $k \ge 1$, we have $|S_{\mathrm{large}}| \le N_{\max} := \lfloor M(\Xi_0)/\varepsilon_0 \rfloor$, independent of $m$ and $k$. Since $\exp(-\frac{1+4\xi^2}{8}\tau^2)$ is strictly positive on $[0, 6/C]\times[-\Xi_0,\Xi_0]$, the uniform convergence above yields $k_0(\varepsilon, \Xi_0)$ such that for all $k \ge k_0$ and all $(\tau, \xi) \in [0, 6/C]\times[-\Xi_0,\Xi_0]$,
   \[
     A_{\tau/\sqrt{k}}^{(k,p^*(k))}(\xi) \;\ge\; e^{-\varepsilon / N_{\max}} \exp\!\left(-\frac{1+4\xi^2}{8}\tau^2\right).
   \]
@@ -454,7 +470,7 @@ For $p=2$ and $k \in \{2,3,4\}$, define $(a_2, b_2) = (\frac{16}{3\pi}, 1)$, $(a
 the inequality $A_\delta^{(k,2)}(\xi) \ge \exp(-\frac{I_k(2)}{8}(1+4\xi^2)\delta^2)$ holds analytically.
 \end{lemma}
 \begin{proof}
-Using $\cos\theta \ge 1 - \theta^2/2$ and the elementary inequality $\log^2(1+x) \le \frac{x^2}{1+x}$ ($x \ge 0$), for $p=2$ the denominator $AB$ cancels identically against $\sqrt{q_k(w)q_k(w+\delta e_1)} = C_{k,2} AB$, yielding
+Using $\cos\theta \ge 1 - \theta^2/2$ and the symmetric elementary inequality $\log^2(B/A) \le \frac{(B-A)^2}{AB}$ valid for all $A, B > 0$ (proved by setting $x = \frac{\max(A,B)}{\min(A,B)} - 1 \ge 0$ in $\log^2(1+x) \le \frac{x^2}{1+x}$), for $p=2$ the denominator $AB$ cancels identically against $\sqrt{q_k(w)q_k(w+\delta e_1)} = C_{k,2} AB$, yielding
 \[
   \int \sqrt{q_k(w)q_k(w+\delta e_1)}\left(\log\frac{q_k(w)}{q_k(w+\delta e_1)}\right)^2 dw
   \;\le\; I_k(2)\,\delta^2\,Q_k(\delta),
@@ -471,21 +487,42 @@ where $Q_k(\delta) = \E[R^{-2}(1 - \frac{\delta}{2R})^3 \one_{\delta < 2R}] / \E
 For $k=3$, exact integration gives $1 - Q_3(\delta) = \frac{240\delta - 160\delta^2 + 40\delta^3 - \delta^5}{128} \ge \frac{15}{8}\delta - \frac{5}{4}\delta^2$ on $[0,2]$ (formalized in \texttt{zoneA\_Q3\_lower\_bound}). For $k \in \{2, 4\}$, since $1 - 3x + 3x^2 \ge \frac{1}{4} > 0$ for all $x \in \R$ (formalized in \texttt{zoneA\_quadratic\_majorant\_pos}), extending $(1-x)^3 \le 1 - 3x + 3x^2$ from $[\arcsin(\delta/2), \pi/2]$ to $[0,\pi/2]$ yields $1 - Q_2(\delta) \ge \frac{16}{3\pi}\delta - \delta^2$ and $1 - Q_4(\delta) \ge \frac{32}{5\pi}\delta - \frac{3}{2}\delta^2$. Dividing by $\delta > 0$ yields the stated condition.
 \end{proof}
 
-\begin{theorem}[Global Second-Derivative Bounds via Complexified Convolution]\label{thm:hessian}
-For every $k \ge 1$, $p > 1$, $\delta \in [0,2]$, and $\xi \in \R$:
-\begin{equation}\label{eq:hessian_bounds}
-  \left|\partial_{\delta\delta} A_\delta^{(k,p)}(\xi)\right| \;\le\; \frac{I_k(p)}{4}(1 + 4\xi^2),
-  \qquad\text{and for $p=2$,}\qquad
-  \left|\partial_{\xi\xi} A_\delta^{(k,2)}(\xi)\right| \;\le\; I_k(2)\,\delta^2.
-\end{equation}
+\begin{theorem}[Global First- and Second-Derivative Bounds via Complexified Convolution]\label{thm:hessian}
+For every $k \ge 1$, $\delta \in [0,2]$, and $\xi \in \R$:
+\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=2pt]
+  \item For every $p > 1$,
+  \[
+    \left|\partial_\delta A_\delta^{(k,p)}(\xi)\right| \;\le\; \sqrt{\frac{I_k(p)}{4}(1 + 4\xi^2)},
+    \qquad
+    \left|\partial_{\delta\delta} A_\delta^{(k,p)}(\xi)\right| \;\le\; \frac{I_k(p)}{4}(1 + 4\xi^2).
+  \]
+  \item For every $p \ge 2$,
+  \[
+    \left|\partial_\xi A_\delta^{(k,p)}(\xi)\right| \;\le\; \sqrt{I_k(p)}\,\delta,
+    \qquad
+    \left|\partial_{\xi\xi} A_\delta^{(k,p)}(\xi)\right| \;\le\; I_k(p)\,\delta^2.
+  \]
+\end{enumerate}
 \end{theorem}
 \begin{proof}
-Define $\psi_\xi(w) := (q_k^{(p)}(w))^{\frac{1}{2} + i\xi}$ on $B_2^k$. Since $p > 1$, $\psi_\xi$ vanishes on $\partial B_2^k$ and belongs to $H_0^1(B_2^k)$, and $A_\delta^{(k,p)}(\xi) = \operatorname{Re}\int_{\R^k} \psi_\xi(w)\,\overline{\psi_\xi(w+\delta e_1)}\,dw$. Differentiating twice under the integral and integrating once by parts (with zero boundary term) yields
+(a) Define $\psi_\xi(w) := (q_k^{(p)}(w))^{\frac{1}{2} + i\xi}$ on $B_2^k$. Since $p > 1$, $\psi_\xi \in H_0^1(B_2^k)$ with $\|\psi_\xi\|_{L^2} = 1$, and $A_\delta^{(k,p)}(\xi) = \operatorname{Re}\int_{\R^k} \psi_\xi(w)\,\overline{\psi_\xi(w+\delta e_1)}\,dw$. Differentiating once and twice under the integral and integrating by parts (with zero boundary term) yields
 \[
-  \partial_{\delta\delta} A_\delta^{(k,p)}(\xi)
-  = -\operatorname{Re}\int_{\R^k} \partial_1 \psi_\xi(w)\,\overline{\partial_1 \psi_\xi(w+\delta e_1)}\,dw.
+  \partial_\delta A_\delta^{(k,p)}(\xi) = -\operatorname{Re}\int \partial_1\psi_\xi(w)\,\overline{\psi_\xi(w+\delta e_1)}\,dw,
+  \qquad
+  \partial_{\delta\delta} A_\delta^{(k,p)}(\xi) = -\operatorname{Re}\int \partial_1\psi_\xi(w)\,\overline{\partial_1\psi_\xi(w+\delta e_1)}\,dw.
 \]
-By Cauchy--Schwarz, $|\partial_{\delta\delta} A_\delta^{(k,p)}(\xi)| \le \|\partial_1\psi_\xi\|_{L^2}^2 = (\frac{1}{4} + \xi^2)\int \frac{(\partial_1 q_k^{(p)})^2}{q_k^{(p)}}\,dw = \frac{I_k(p)}{4}(1+4\xi^2)$. The second inequality follows immediately from differentiating \eqref{eq:A_def} twice in $\xi$ and applying Lemma~\ref{lem:zoneA}'s bound $\int \sqrt{q_k(w)q_k(w+\delta e_1)}\log^2(q_k(w)/q_k(w+\delta e_1))\,dw \le I_k(2)\delta^2 Q_k(\delta) \le I_k(2)\delta^2$.
+Cauchy--Schwarz with $\|\partial_1\psi_\xi\|_{L^2}^2 = (\frac{1}{4}+\xi^2)I_k(p)$ gives both bounds in (a).
+
+(b) On the overlap $B_2^k \cap (B_2^k - \delta e_1)$, write $A := 1 - |w|^2 > 0$, $B := 1 - |w+\delta e_1|^2 > 0$, and $u := w + \frac{\delta}{2}e_1 \in B_2^k$, so that $B - A = -2\delta u_1$ and $\frac{A+B}{2} = 1 - |u|^2 - \frac{\delta^2}{4} \le 1 - |u|^2$. By the symmetric inequality $\log^2(B/A) \le \frac{(B-A)^2}{AB}$ and AM--GM ($AB \le (\frac{A+B}{2})^2$, raised to the nonnegative power $\frac{p-2}{2} \ge 0$ since $p \ge 2$):
+\begin{align*}
+  \left|\partial_{\xi\xi} A_\delta^{(k,p)}(\xi)\right|
+  &\le \int \sqrt{q_k^{(p)}(w)\,q_k^{(p)}(w+\delta e_1)}\left(\log\frac{q_k^{(p)}(w)}{q_k^{(p)}(w+\delta e_1)}\right)^2 dw \\
+  &\le p^2 Z_{k,p}^{-1} \int (AB)^{\frac{p-2}{2}} (B - A)^2\,dw \\
+  &\le 4p^2\delta^2 Z_{k,p}^{-1} \int_{|u|<1} (1 - |u|^2)^{p-2} u_1^2\,du
+   = \delta^2 \int_{B_2^k} \frac{(\partial_1 q_k^{(p)}(u))^2}{q_k^{(p)}(u)}\,du
+   = I_k(p)\,\delta^2.
+\end{align*}
+Finally, Cauchy--Schwarz gives $|\partial_\xi A_\delta^{(k,p)}(\xi)| \le \sqrt{H_k^{(p)}(\delta)} \cdot \sqrt{I_k(p)}\,\delta \le \sqrt{I_k(p)}\,\delta$.
 \end{proof}
 
 Theorem~\ref{thm:hessian} eliminates interval wrapping completely: on any rectangle $[\delta_j, \delta_{j+1}]\times[\xi_r,\xi_{r+1}]$ with step sizes $h_\delta, h_\xi$, piecewise-linear interpolation yields two rigorous lower bounds (either of which certifies positivity):
