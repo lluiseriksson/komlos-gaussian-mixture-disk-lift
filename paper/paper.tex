@@ -113,7 +113,48 @@ Let $q$ be a compactly supported radial probability density on the unit ball $B_
   \end{equation}
   then $\Udisc_q \le C$.
 \end{enumerate}
+Moreover, the same conclusion holds if $\mathrm{OV}(q, (X-Y)/C)$ is replaced by any tensor-multiplicative lower bound $\Phi(|X-Y|/C)$ satisfying $\mathrm{OV}(\bigotimes_{i=1}^m q(\cdot/C)C^{-k}, v) \ge \Phi(\|v\|_2/C)$ for all $v = (v_1,\dots,v_m) \in (\R^k)^m$.
 \end{lemma}
+\begin{proof}
+We give the complete self-contained proof (following the fiber-epigraph induction of \cite{GFL2026,ARR60WT}) using only the classical Brunn--Minkowski inequality and Fubini's theorem. First, by appending an auxiliary coordinate $m+1$ with block $\sqrt{1 - \sum_{i=1}^m \|A_{i,j}\|_2^2}\,e_1$ to each column $j$ (which can only increase $\max_i \|\sum_j s_j A_{i,j}\|_2$), we may assume without loss of generality that every column has exact unit $\ell_2$-norm $\sum_{i=1}^m \|A_{i,j}\|_2^2 = 1$, so the linear map $u_j : \R^d \to (\R^k)^m$ defined by $u_j(s) = (s A_{i,j})_{i=1}^m$ (real scalar multiplication for $d=1$; complex multiplication in $\R^2 \cong \C$ for $d=2$) satisfies $\|u_j(s)\|_2 = |s|$ identically.
+
+Let $p(x) := \prod_{i=1}^m C^{-k} q(x_i/C)$ on $K_0 := (C B_2^k)^m \subset \R^{mk}$. Since $q(w) \propto (1-|w|^2)^p \one_{|w|<1}$ is even and log-concave, its epigraph $C_0 := \{(x, z) \in K_0 \times \R : z > -\log p(x)\}$ is open and convex, has finite positive mass $\nu_0(C_0) = \int_{K_0} p(x)\,dx = 1$ under $d\nu_0(x,z) := e^{-z}\,dx\,dz$, has $x$-barycenter $0$, and satisfies
+\[
+  \nu_0\bigl((C_0 - (v,0)) \cap (C_0 - (v',0))\bigr)
+  = \int_{\R^{mk}} \min\!\bigl(p(x+v), p(x+v')\bigr)\,dx
+  = \mathrm{OV}(p, v - v').
+\]
+We prove by induction on $r \ge 0$ that for any $\sigma$-finite Borel measure $\lambda$ on $\R^M$, $d\nu(x,z,\eta) := e^{-z}\,dx\,dz\,d\lambda(\eta)$, any open convex set $C \subset \R^{mk}\times\R\times\R^M$ of finite positive $\nu$-mass and finite first moment with barycenter $b_C$, and any linear maps $u_1,\dots,u_r : \R^d \to \R^{mk}\times\{0\}\times\{0\}$ satisfying
+\[
+  O_{C,\Omega}(u_j)
+  := \frac{1}{V_\Omega^2 \nu(C)} \iint_{\Omega\times\Omega} \nu\bigl((C - u_j(s_1)) \cap (C - u_j(s_2))\bigr)\,ds_1\,ds_2
+  > \frac{d+1}{d}\,\alpha(\Omega, S)^{1/d},
+\]
+there exist $s_1,\dots,s_r \in S$ such that $b_C + \sum_{j=1}^r u_j(s_j) \in C$ (where $V_\Omega := \mathrm{Vol}_d(\Omega)$). For $r=0$ this is $b_C \in C$. For $r \ge 1$, set $u := u_r$, define the open convex fiber $J_y := \{s \in \Omega : y + u(s) \in C\}$ with volume $f(y) := \mathrm{Vol}_d(J_y) \in [0, V_\Omega]$, and form the lifted set
+\[
+  T := \bigl\{(y, h) : 0 < h < f(y)^{1/d}\bigr\}, \qquad d\tilde{\nu}(y, h) := d\nu(y)\cdot d\,h^{d-1}\one_{h>0}\,dh.
+\]
+By convexity of $C$ and $\Omega$, $(1-\theta)J_{y_1} + \theta J_{y_2} \subseteq J_{(1-\theta)y_1+\theta y_2}$, so the Brunn--Minkowski inequality in $\R^d$ implies that $y \mapsto f(y)^{1/d}$ is concave on $\{f>0\}$ and hence $T$ is open and convex. Since $\int_0^{f(y)^{1/d}} d\,h^{d-1}\,dh = f(y)$ and $\int_\Omega s\,ds = 0$, Fubini's theorem and translation invariance of $d\nu$ along $u(\Omega)$ give $\tilde{\nu}(T) = \int f(y)\,d\nu(y) = V_\Omega\nu(C)$ and $\int_T y\,d\tilde{\nu} = \int_\Omega \nu(C)(b_C - u(s))\,ds = V_\Omega\nu(C)b_C$, so $b_T = (b_C, h_*)$ where
+\[
+  h_*
+  = \frac{1}{V_\Omega\nu(C)}\int \!\left(\int_0^{f(y)^{1/d}} d\,h^d\,dh\right) d\nu(y)
+  = \frac{d}{d+1}\,\frac{\int f(y)^{1+1/d}\,d\nu(y)}{V_\Omega\nu(C)}.
+\]
+Because $0 \le f(y) \le V_\Omega$ and $d \ge 1$, we have $(f(y)/V_\Omega)^{1/d} \ge f(y)/V_\Omega$, hence
+\[
+  h_* \;\ge\; \frac{d}{d+1}\,V_\Omega^{1/d}\,\frac{\int f(y)^2\,d\nu(y)}{V_\Omega^2\nu(C)}
+  = \frac{d}{d+1}\,V_\Omega^{1/d}\,O_{C,\Omega}(u)
+  \;>\; V_\Omega^{1/d}\,\alpha(\Omega, S)^{1/d}.
+\]
+Moreover, for every $w \in \R^{mk}\times\{0\}\times\{0\}$,
+\[
+  \tilde{\nu}\bigl(T \triangle (T + (w,0))\bigr)
+  = \int |f(y) - f(y-w)|\,d\nu(y)
+  \le \iint_{\Omega} |\one_C(y+u(s)) - \one_C(y-w+u(s))|\,d\nu(y)\,ds
+  = V_\Omega\,\nu(C \triangle (C+w)),
+\]
+so dividing by $\tilde{\nu}(T) = V_\Omega\nu(C)$ shows $O_{T,\Omega}(u_j) \ge O_{C,\Omega}(u_j)$ for every $j < r$. By induction there exist $s_1,\dots,s_{r-1} \in S$ with $(y, h_*) := b_T + \sum_{j=1}^{r-1}(u_j(s_j), 0) \in T$. Then $f(y)^{1/d} > h_* > V_\Omega^{1/d}\alpha(\Omega, S)^{1/d}$, i.e.\ $\mathrm{Vol}_d(J_y)/V_\Omega > \alpha(\Omega, S)$. By definition of $\alpha(\Omega, S)$ (and Hahn--Banach separation of any open convex set avoiding $S$ by half-spaces through $S$), $J_y$ cannot be disjoint from $S$: there exists $s_r \in J_y \cap S$, whence $b_C + \sum_{j=1}^r u_j(s_j) = y + u_r(s_r) \in C$. Applying this to $C_0$ gives $\sum_{j=1}^n u_j(s_j) \in K_0 = (C B_2^k)^m$, i.e.\ $\max_{1\le i\le m}\|\sum_j s_j A_{i,j}\|_2 \le C$.
+\end{proof}
 
 Building on Lemma~\ref{lem:lift}, the Ball-Beta framework \cite{ARR60WT} left three explicit quantitative problems: (1)~replacing the Bessel-$K_1$ Fourier minorant to sharpen $K_{\ell_\infty^m(\ell_2^k)}$ for $k=2,3,4$; (2)~tightening $\Udisc_{3r}$ below $50.8$ (including testing radial $z$-shifts on $-T_{9/2}$) and constructing unified rational-polygon certificates covering every integer $q \ge 2$ well below $146$; and (3)~optimizing the Ball-Beta exponent $p = p^*(k)$ to lower the asymptotic prefactor below the Dirichlet ground-state record $2.855$. We resolve all three completely; Table~\ref{tab:summary} summarizes the resulting bounds.
 
@@ -263,7 +304,7 @@ Direct Beta-integral evaluation of $\int_{-1}^1 (1-x^2)^{p-4} x^{2r}\,dx$ ($r \i
   c_{4,2}^{(1)}(p) &= \frac{p(2p-1)(2p+1)(p^2-2p+2)}{16(p-3)(p-2)(p-1)}, \\
   c_{4,4}^{(1)}(p) &= \frac{p^3(2p-1)(2p+1)}{8(p-3)(p-2)(p-1)}.
 \end{align*}
-Substituting $\beta_2 = \E[R^{-2}] = \frac{k+2p}{2p+1}$ and $\beta_4 = \E[R^{-4}] = \frac{(k+2p)(k+2p-2)}{(2p+1)(2p-1)}$ into the Fubini identity \eqref{eq:fubini} cancels $(2p-1)(2p+1)$ identically, and subtracting the Gaussian fourth-order coefficients $\frac{I_k(p)^2}{128}(1, 8, 16) = \frac{p^2(k+2p)^2}{128(p-1)^2}(1, 8, 16)$ yields the stated formulas for $\Delta_0, \Delta_2, \Delta_4$. For $k \ge 7$, $p^*(k) > 3$, and strict positivity of all three numerators is formalized in Lean~4.36.0 (\texttt{KomlosSharp.lean}, Section~1).
+Substituting $\beta_2 = \E[R^{-2}] = \frac{k+2p}{2p+1}$ and $\beta_4 = \E[R^{-4}] = \frac{(k+2p)(k+2p-2)}{(2p+1)(2p-1)}$ into the Fubini identity \eqref{eq:fubini} cancels $(2p-1)(2p+1)$ identically, and subtracting the Gaussian fourth-order coefficients $\frac{I_k(p)^2}{128}(1, 8, 16) = \frac{p^2(k+2p)^2}{128(p-1)^2}(1, 8, 16)$ yields the stated formulas for $\Delta_0, \Delta_2, \Delta_4$. For $k \ge 7$, $p^*(k) > 3$, and strict positivity of all three numerators holds algebraically: $k - p^2 + 5p - 2 = \frac{k}{2} + 3p^*(k) - 2 > 0$, while for every $p > 3$ and $k \ge 1$ we have $p^2 - p - 1 = (p-3)(p+2) + 5 > 5$, $p^3 + p^2 - 6p + 2 = (p-3)(p^2 + 4p + 6) + 20 > 20$, $2p - 3 > 3$, and $3p - 5 > 4$ (also formalized in \texttt{KomlosSharp.lean}, Section~1).
 \end{proof}
 
 \begin{remark}
@@ -347,7 +388,11 @@ Integrating $t \in [0, A(u)]$ with $t = A s$ in $H_4^{(2)}(\delta) = \frac{48}{\
   = \frac{(2-\eta)^3(\eta^2 + 6\eta + 4)}{32}
   = 1 - \frac{5}{4}\eta^2 + \frac{5}{8}\eta^3 - \frac{1}{32}\eta^5,
 \]
-which satisfies $1 - \frac{5}{4}\eta^2 \le H_1^{(2)}(\eta) \le 1 - \frac{5}{4}\eta^2 + \frac{5}{8}\eta^3$ for all $\eta \in [0, 2]$ (since $\frac{\eta^3(20-\eta^2)}{32} \ge 0$ and $-\frac{1}{32}\eta^5 \le 0$). Taking Fubini expectations with $\E[R^{-2}]$ and $\E[R^{-3}]$ certifies all upper envelopes on $[0, 1/20]$ analytically (and for $H_4^{(2)}$ lower bound, $H_4^{(2)}(\delta) \ge 1 - 2\delta^2 + \frac{32}{3\pi}\delta^3 - O(\delta^5) \ge e^{-2\delta^2}$ on $[0, 1/20]$). On $[1/20, 1]$, adaptive pure-integer directed-rounding bisection (Certificate~\texttt{C03}) verifies the exact polynomial $H_3^{(2)}(\delta) = \frac{(2-\delta)^4(3\delta^3+24\delta^2+64\delta+32)}{512}$, the closed form $H_4^{(2)}$, and the monotone Fubini upper bound for $H_2^{(2)}$.
+which satisfies $1 - \frac{5}{4}\eta^2 \le H_1^{(2)}(\eta) \le 1 - \frac{5}{4}\eta^2 + \frac{5}{8}\eta^3$ for all $\eta \in [0, 2]$ (since $\frac{\eta^3(20-\eta^2)}{32} \ge 0$ and $-\frac{1}{32}\eta^5 \le 0$). Taking Fubini expectations with $\E[R^{-2}]$ and $\E[R^{-3}]$ certifies all upper envelopes on $[0, 1/20]$ analytically. For the lower bound on $H_4^{(2)}(\delta)$ over $[0, 1/20]$, note that $H_1^{(2)}(\eta) = 1 - \frac{5}{4}\eta^2 + \frac{1}{2}\eta^3 + \frac{\eta^3(4-\eta^2)}{32} \ge 1 - \frac{5}{4}\eta^2 + \frac{1}{2}\eta^3$ for all $\eta \in [0, 2]$; taking Fubini expectation against $f_4(\theta) = \frac{256}{5\pi}\sin^6\theta\cos^2\theta$ (using $\E[R^{-2}] = \frac{8}{5}$ and $\E[R^{-3}] = \frac{256}{15\pi}$) yields
+\[
+  H_4^{(2)}(\delta) \;\ge\; 1 - 2\delta^2 + \frac{128}{15\pi}\delta^3 \;\ge\; 1 - 2\delta^2 + 2\delta^4 \;\ge\; e^{-2\delta^2}
+\]
+for all $\delta \in [0, 1/20]$ (since $\frac{128}{15\pi} > 2.71 > 2\delta$ and $e^{-x} \le 1 - x + \frac{x^2}{2}$ for $x \ge 0$). On $[1/20, 1]$, adaptive pure-integer directed-rounding bisection (Certificate~\texttt{C03}) verifies the exact polynomial $H_3^{(2)}(\delta) = \frac{(2-\delta)^4(3\delta^3+24\delta^2+64\delta+32)}{512}$, the closed form $H_4^{(2)}$, and the monotone Fubini upper bound for $H_2^{(2)}$.
 \end{proof}
 
 \section{Positive Gaussian Mixtures and Zero-Wrapping 2D Fourier Certification}
@@ -425,7 +470,11 @@ Theorem~\ref{thm:hessian} eliminates interval wrapping completely: on any rectan
   \inf A_\delta^{(k,2)}(\xi) &\ge \min_{u,v} A_u^{(k,2)}(v) - \frac{I_k(2)(1+4\xi_{r+1}^2)}{32}h_\delta^2 - \frac{I_k(2)\delta_{j+1}^2}{8}h_\xi^2, \\
   \inf \bigl(A_\delta^{(k,2)}(\xi) - G_k(\delta,\xi)\bigr) &\ge \min_{u,v}\bigl(A_u^{(k,2)}(v) - G_k(u,v)\bigr) - \frac{I_k(2)(1+4\xi_{r+1}^2)}{16}h_\delta^2 - \frac{I_k(2)\delta_{j+1}^2}{4}h_\xi^2,
 \end{align*}
-where the second bound uses $-\partial_{\delta\delta} G_k \le \frac{I_k}{4}(1+4\xi^2)$ and $-\partial_{\xi\xi} G_k \le I_k\delta^2$ to eliminate slope loss near the Zone~A boundary. Every evaluation occurs strictly at exact grid points $(\delta_j, \xi_r)$ with zero parameter width! Each point value $A_{\delta_j}^{(k,2)}(\xi_r)$ is evaluated by integrating the one-dimensional table $F(\eta_i) \le A_{\eta_i}^{(1,2)}(\xi_r)$ against the exact precomputed Fubini moments $M_0, M_1$ of $K_k(\delta_j, \eta)$ with exact interpolation error $\frac{5(1+4\xi_r^2)}{16}h_\eta^2$, while each one-dimensional point $A_{\eta_i}^{(1,2)}(\xi_r)$ uses the $C^2([0,1])$ substitution $u = (1-\eta/2)(1-y^2)$ (which cancels the $y=0$ boundary singularity of $g''(y)$ identically).
+where the second bound uses $-\partial_{\delta\delta} G_k \le \frac{I_k}{4}(1+4\xi^2)$ and $-\partial_{\xi\xi} G_k \le I_k\delta^2$ to eliminate slope loss near the Zone~A boundary. Every evaluation occurs strictly at exact grid points $(\delta_j, \xi_r)$ with zero parameter width. To evaluate $A_{\delta_j}^{(k,2)}(\xi_r)$, we apply Theorem~\ref{thm:hessian} at $k=1, p=2$ ($I_1(2) = 10$), giving $|\partial_{\eta\eta} A_\eta^{(1,2)}(\xi_r)| \le \frac{5}{2}(1+4\xi_r^2)$; hence on each cell $[\eta_i, \eta_{i+1}]$ of width $h_\eta$, piecewise-linear interpolation of $F(\eta) := A_\eta^{(1,2)}(\xi_r)$ satisfies
+\[
+  F(\eta) \;\ge\; F(\eta_i) + \frac{F(\eta_{i+1}) - F(\eta_i)}{h_\eta}(\eta - \eta_i) - \frac{5(1+4\xi_r^2)}{16}\,h_\eta^2.
+\]
+Integrating against $K_k(\delta_j, \eta)\,d\eta$ requires only the zero-th and first moments $M_0 = \int_{\eta_i}^{\eta_{i+1}} K_k\,d\eta$ and $M_1 = \int_{\eta_i}^{\eta_{i+1}} \eta K_k\,d\eta$, which have exact elementary primitives in $r = \delta_j/\eta = \sin\theta$, $c = \cos\theta$: for $k=3$, $M_0 = r_i^7 - r_{i+1}^7$ and $M_1 = \frac{7}{6}\delta_j(r_i^6 - r_{i+1}^6)$; for $k=2$, $M_0 = \frac{32}{5\pi}[G_2(\theta_i)-G_2(\theta_{i+1})]$ and $M_1 = \frac{32}{5\pi}\delta_j[H_{2,1}(\theta_i)-H_{2,1}(\theta_{i+1})]$ with $G_2(\theta) = \frac{5}{16}\theta - \frac{cr(15+10r^2+8r^4)}{48}$ and $H_{2,1}(\theta) = -\frac{c(15-10c^2+3c^4)}{15}$; for $k=4$, $M_0 = \frac{256}{5\pi}[G_4(\theta_i)-G_4(\theta_{i+1})]$ and $M_1 = \frac{256}{5\pi}\delta_j[H_{4,1}(\theta_i)-H_{4,1}(\theta_{i+1})]$ with $G_4(\theta) = \frac{5}{128}\theta - \frac{cr(15+10r^2+8r^4-48r^6)}{384}$ and $H_{4,1}(\theta) = -\frac{c^3(35-42c^2+15c^4)}{105}$. Each point value $F(\eta_i)$ is certified by the $C^2([0,1])$ composite midpoint rule under $u = (1-\eta_i/2)(1-y^2)$, which cancels the $y=0$ singularity of $g''(y)$ identically. Likewise, on $[0, \frac{1}{2a_{\min}}]$, Certificate~\texttt{C02} verifies $m(L) \le e^{-|L|/2}$ via adaptive bisection checking the monotone bracket $\sum_j c_j e^{-a_j L_a^2} \le e^{-L_b/2}$ on every subinterval $[L_a, L_b]$. Note also that for a product density $p = \bigotimes_{i=1}^m C^{-k} q_k^{(2)}(x_i/C)$ and any unit-norm block vector $v = (v_1,\dots,v_m)$ with $\sum_{i=1}^m |v_i|^2 = |s_1-s_2|^2$, multiplicativity $A_v(\xi) = \prod_{i=1}^m A_{|v_i|/C}^{(k,2)}(\xi)$ implies that \eqref{eq:gm_closed} tensorizes identically across all $m \ge 1$ whenever $|s_1 - s_2|/C \le d_{\max}(k)$.
 
 Implemented in pure \texttt{int64\_t}/\texttt{\_\_int128} fixed-point arithmetic ($S=10^{12}$, zero floating-point types or math libraries, \texttt{src/cert\_fourier\_boxes.cpp}), Certificate~\texttt{C06} verifies all four continuum boxes with zero failures (Figure~\ref{fig:gm} and Table~\ref{tab:certs}). Combining \texttt{C02}, \texttt{C03}, \texttt{C06}, and the monotone Riemann integration of \eqref{eq:gm_closed} in \texttt{C04} yields $K_{\ell_\infty^m(\ell_2^2)} \le 8.29$, $K_{\ell_\infty^m(\ell_2^3)} \le 8.95$, and $K_{\ell_\infty^m(\ell_2^4)} \le 9.57$, proving Theorem~\ref{thm:op1}.
 
