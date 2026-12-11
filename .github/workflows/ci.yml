@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Python test dependencies
+        run: pip install pytest mpmath
+      - name: Run zero-float Python certificates (C01-C05)
+        run: python3 src/verify_zero_float.py
+      - name: Run 50-digit mpmath cross-verifier
+        run: python3 src/verify_mpmath_iv.py
+      - name: Compile zero-float C++17 __int128 certifier (-Werror)
+        run: g++ -O3 -fopenmp -Wall -Wextra -Werror src/cert_fourier_boxes.cpp -o src/cert_fourier_boxes
+      - name: Run hostile pytest suite
+        run: pytest -W error -v tests/test_komlos_sharp.py
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan & Lean 4.36.0
+        run: |
+          curl https://elan.lean-lang.org/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+      - name: Build and audit Lean 4.36.0 KomlosSharp
+        working-directory: lean
+        run: |
+          lake build
+          lake env lean -DwarningAsError=true AuditAxioms.lean

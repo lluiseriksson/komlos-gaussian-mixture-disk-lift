@@ -1,0 +1,196 @@
+{
+  "ast_audit": [
+    0,
+    0,
+    0
+  ],
+  "C01": {
+    "status": "PASSED",
+    "k_checked": 50,
+    "asymptotic_prefactor_cert": "1373/625",
+    "asymptotic_overlap_lo": 666674084322781,
+    "target_two_thirds_hi": 666666666666667,
+    "elapsed_ms": 13
+  },
+  "C02": {
+    "status": "PASSED",
+    "MIX_XI6": {
+      "name": "MIX_XI6",
+      "terms": 4,
+      "c_sum": "91947/100000",
+      "L_tail": "625/59",
+      "nodes": 2114,
+      "min_gap_scaled": 8191299,
+      "status": "PASSED"
+    },
+    "MIX_XI18": {
+      "name": "MIX_XI18",
+      "terms": 6,
+      "c_sum": "4843/5000",
+      "L_tail": "125/8",
+      "nodes": 5226,
+      "min_gap_scaled": 48592965,
+      "status": "PASSED"
+    },
+    "elapsed_ms": 730
+  },
+  "C03": {
+    "status": "PASSED",
+    "H2_upper_rate": "123/100",
+    "H3_upper_rate": "141/100",
+    "H4_upper_rate": "158/100",
+    "H4_lower_rate": "2",
+    "H4_at_1_iv": [
+      201676343622192,
+      201676343623110
+    ],
+    "elapsed_ms": 19053
+  },
+  "C04": {
+    "status": "PASSED",
+    "komlos_K": {
+      "K2": {
+        "k": 2,
+        "C_cert": "829/100",
+        "overlap_lo": 666827811114365,
+        "target_hi": 666666666666667,
+        "margin": 161144447698,
+        "status": "PASSED"
+      },
+      "K3": {
+        "k": 3,
+        "C_cert": "179/20",
+        "overlap_lo": 666704200473729,
+        "target_hi": 666666666666667,
+        "margin": 37533807062,
+        "status": "PASSED"
+      },
+      "K4": {
+        "k": 4,
+        "C_cert": "957/100",
+        "overlap_lo": 666755513968026,
+        "target_hi": 666666666666667,
+        "margin": 88847301359,
+        "status": "PASSED"
+      }
+    },
+    "udisc_q": {
+      "Udisc_3": {
+        "name": "Udisc_3",
+        "alpha": "89/250",
+        "cells": 240,
+        "C_hell": "85/2",
+        "hell_lo": 895230558484205,
+        "C_mix": "73/2",
+        "mix_lo": 895111395463221,
+        "thresh_hi": 894986033410578,
+        "status": "PASSED"
+      },
+      "Udisc_5": {
+        "name": "Udisc_5",
+        "alpha": "8/25",
+        "cells": 216,
+        "C_hell": "53/2",
+        "hell_lo": 849341536221494,
+        "C_mix": "22",
+        "mix_lo": 849332601458228,
+        "thresh_hi": 848528137423859,
+        "status": "PASSED"
+      },
+      "Udisc_7": {
+        "name": "Udisc_7",
+        "alpha": "46/125",
+        "cells": 256,
+        "C_hell": "97/2",
+        "hell_lo": 910681907370152,
+        "C_mix": "43",
+        "mix_lo": 911199695950734,
+        "thresh_hi": 909945053286188,
+        "status": "PASSED"
+      },
+      "Udisc_11": {
+        "name": "Udisc_11",
+        "alpha": "44/125",
+        "cells": 216,
+        "C_hell": "184/5",
+        "hell_lo": 891020657832734,
+        "C_mix": "63/2",
+        "mix_lo": 891110522230216,
+        "thresh_hi": 889943818451481,
+        "status": "PASSED"
+      },
+      "Udisc_13": {
+        "name": "Udisc_13",
+        "alpha": "83/250",
+        "cells": 216,
+        "C_hell": "149/5",
+        "hell_lo": 865763621167782,
+        "C_mix": "25",
+        "mix_lo": 865971982719680,
+        "thresh_hi": 864291617453277,
+        "status": "PASSED"
+      },
+      "Udisc_ge17": {
+        "name": "Udisc_ge17",
+        "alpha": "9/25",
+        "cells": 216,
+        "C_hell": "81/2",
+        "hell_lo": 900892848911620,
+        "C_mix": "35",
+        "mix_lo": 900723036102282,
+        "thresh_hi": 900000000000000,
+        "status": "PASSED"
+      }
+    },
+    "elapsed_ms": 26223
+  },
+  "C05": {
+    "status": "PASSED",
+    "bnbs": {
+      "3_div_q": {
+        "nodes": 14966,
+        "remaining": 0,
+        "alpha_bound": "89/250",
+        "max_leaf_ratio_num": 355997,
+        "status": "PASSED"
+      },
+      "5_div_q": {
+        "nodes": 13138,
+        "remaining": 0,
+        "alpha_bound": "8/25",
+        "max_leaf_ratio_num": 319983,
+        "status": "PASSED"
+      },
+      "q_eq_7": {
+        "nodes": 8912,
+        "remaining": 0,
+        "alpha_bound": "46/125",
+        "max_leaf_ratio_num": 367995,
+        "status": "PASSED"
+      },
+      "q_eq_11": {
+        "nodes": 8270,
+        "remaining": 0,
+        "alpha_bound": "44/125",
+        "max_leaf_ratio_num": 351969,
+        "status": "PASSED"
+      },
+      "q_eq_13": {
+        "nodes": 9138,
+        "remaining": 0,
+        "alpha_bound": "83/250",
+        "max_leaf_ratio_num": 331990,
+        "status": "PASSED"
+      },
+      "all_q_ge_17": {
+        "nodes": 16642,
+        "remaining": 0,
+        "alpha_bound": "9/25",
+        "max_leaf_ratio_num": 359988,
+        "status": "PASSED"
+      }
+    },
+    "elapsed_ms": 66816
+  },
+  "total_elapsed_ms": 112853
+}

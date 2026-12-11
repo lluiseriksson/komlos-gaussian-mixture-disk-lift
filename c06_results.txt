@@ -1,0 +1,8 @@
+=== CERT C06: ZERO-FLOAT PURE-INTEGER (__int128) 2D FOURIER POSITIVITY CERTIFIER ===
+  [Suite Boxes2A_3_4_Xi6] Precomputed Fubini weights (2201 eta, 426 xi) in 398 ms
+  [Box2A_Xi6] k=2 [0, 726/1000] x [0, 6]: ZoneA=61701 ZoneB=594074 FAIL=0 | min_margin=25466412 (at d=7260/1e4 xi=6000/1e3, A_lo=25466413 G_hi=1) | 94442 ms -> PASSED
+  [Box3_Xi6] k=3 [0, 674/1000] x [0, 6]: ZoneA=57192 ZoneB=554383 FAIL=0 | min_margin=73135489 (at d=6740/1e4 xi=6000/1e3, A_lo=73135490 G_hi=1) | 94484 ms -> PASSED
+  [Box4_Xi6] k=4 [0, 630/1000] x [0, 6]: ZoneA=53343 ZoneB=520832 FAIL=0 | min_margin=121439263 (at d=6300/1e4 xi=6000/1e3, A_lo=121439264 G_hi=1) | 94522 ms -> PASSED
+  [Suite Box2B_Xi18] Precomputed Fubini weights (2022 eta, 721 xi) in 152 ms
+  [Box2B_Xi18] k=2 [0, 240/1000] x [0, 18]: ZoneA=41854 ZoneB=835826 FAIL=0 | min_margin=8499089 (at d=20/1e4 xi=16800/1e3, A_lo=993915678263 G_hi=993907179174) | 381984 ms -> PASSED
+=== C06 OVERALL: ALL 4 BOXES PASSED (ZERO FLOAT) ===

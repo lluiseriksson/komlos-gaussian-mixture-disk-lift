@@ -1,0 +1,18 @@
+import KomlosSharp
+
+#print axioms KomlosSharp.fisher_optimal_identity
+#print axioms KomlosSharp.fisher_optimal_lower_bound
+#print axioms KomlosSharp.fubini_fisher_cancellation
+#print axioms KomlosSharp.fourth_order_surplus_Delta0_at_pstar
+#print axioms KomlosSharp.fourth_order_surplus_Delta2_Delta4_pos
+#print axioms KomlosSharp.fourth_order_surplus_k1_sign_flip
+#print axioms KomlosSharp.zoneA_Q3_lower_bound
+#print axioms KomlosSharp.zoneA_quadratic_majorant_pos
+#print axioms KomlosSharp.gaussian_tail_exponent_dominates
+#print axioms KomlosSharp.gaussian_mixture_weight_sums
+#print axioms KomlosSharp.boxSupport_ge_dot
+#print axioms KomlosSharp.halfplane_cone_soundness
+#print axioms KomlosSharp.pythagorean_12gon_unit_and_centered
+#print axioms KomlosSharp.mu3_isomorphism_rational_and_centered
+#print axioms KomlosSharp.all_integers_q_ge_2_covered
+#print axioms KomlosSharp.certified_records_strictly_beat_standing
