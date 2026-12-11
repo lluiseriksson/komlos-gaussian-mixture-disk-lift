@@ -116,7 +116,7 @@ Let $q$ be a compactly supported radial probability density on the unit ball $B_
 Moreover, the same conclusion holds if $\mathrm{OV}(q, (X-Y)/C)$ is replaced by any tensor-multiplicative lower bound $\Phi(|X-Y|/C)$ satisfying $\mathrm{OV}(\bigotimes_{i=1}^m q(\cdot/C)C^{-k}, v) \ge \Phi(\|v\|_2/C)$ for all $v = (v_1,\dots,v_m) \in (\R^k)^m$.
 \end{lemma}
 \begin{proof}
-We give the complete self-contained proof (following the fiber-epigraph induction of \cite{GFL2026,ARR60WT}) using only the classical Brunn--Minkowski inequality and Fubini's theorem. First, by appending an auxiliary coordinate $m+1$ with block $\sqrt{1 - \sum_{i=1}^m \|A_{i,j}\|_2^2}\,e_1$ to each column $j$ (which can only increase $\max_i \|\sum_j s_j A_{i,j}\|_2$), we may assume without loss of generality that every column has exact unit $\ell_2$-norm $\sum_{i=1}^m \|A_{i,j}\|_2^2 = 1$, so the linear map $u_j : \R^d \to (\R^k)^m$ defined by $u_j(s) = (s A_{i,j})_{i=1}^m$ (real scalar multiplication for $d=1$; complex multiplication in $\R^2 \cong \C$ for $d=2$) satisfies $\|u_j(s)\|_2 = |s|$ identically.
+We give the complete self-contained proof (following the fiber-epigraph induction of \cite{GFL2026,ARR60WT}) using only the classical Brunn--Minkowski inequality and Fubini's theorem. First, by appending an auxiliary coordinate $m+1$ with block vector $\sqrt{1 - \sum_{i=1}^m \|A_{i,j}\|_2^2}\,e_1$ to each column $j$ (which can only increase $\max_i \|\sum_j s_j A_{i,j}\|_2$), we may assume without loss of generality that every column has exact unit norm $\sum_{i=1}^m \|A_{i,j}\|_2^2 = 1$, so the linear map $u_j : \R^d \to (\R^k)^m$ defined by $u_j(s) = (s A_{i,j})_{i=1}^m$ (real scalar multiplication for $d=1$; complex multiplication in $\R^2 \cong \C$ for $d=2$) satisfies $\|u_j(s)\|_2 = |s|$ identically.
 
 Let $p(x) := \prod_{i=1}^m C^{-k} q(x_i/C)$ on $K_0 := (C B_2^k)^m \subset \R^{mk}$. Since $q(w) \propto (1-|w|^2)^p \one_{|w|<1}$ is even and log-concave, its epigraph $C_0 := \{(x, z) \in K_0 \times \R : z > -\log p(x)\}$ is open and convex, has finite positive mass $\nu_0(C_0) = \int_{K_0} p(x)\,dx = 1$ under $d\nu_0(x,z) := e^{-z}\,dx\,dz$, has $x$-barycenter $0$, and satisfies
 \[
@@ -147,12 +147,12 @@ Because $0 \le f(y) \le V_\Omega$ and $d \ge 1$, we have $(f(y)/V_\Omega)^{1/d} 
   \;>\; V_\Omega^{1/d}\,\alpha(\Omega, S)^{1/d}.
 \]
 Moreover, for every $w \in \R^{mk}\times\{0\}\times\{0\}$,
-\[
+\begin{align*}
   \tilde{\nu}\bigl(T \triangle (T + (w,0))\bigr)
-  = \int |f(y) - f(y-w)|\,d\nu(y)
-  \le \iint_{\Omega} |\one_C(y+u(s)) - \one_C(y-w+u(s))|\,d\nu(y)\,ds
-  = V_\Omega\,\nu(C \triangle (C+w)),
-\]
+  &= \int |f(y) - f(y-w)|\,d\nu(y) \\
+  &\le \iint_{\Omega} |\one_C(y+u(s)) - \one_C(y-w+u(s))|\,d\nu(y)\,ds
+   = V_\Omega\,\nu(C \triangle (C+w)),
+\end{align*}
 so dividing by $\tilde{\nu}(T) = V_\Omega\nu(C)$ shows $O_{T,\Omega}(u_j) \ge O_{C,\Omega}(u_j)$ for every $j < r$. By induction there exist $s_1,\dots,s_{r-1} \in S$ with $(y, h_*) := b_T + \sum_{j=1}^{r-1}(u_j(s_j), 0) \in T$. Then $f(y)^{1/d} > h_* > V_\Omega^{1/d}\alpha(\Omega, S)^{1/d}$, i.e.\ $\mathrm{Vol}_d(J_y)/V_\Omega > \alpha(\Omega, S)$. By definition of $\alpha(\Omega, S)$ (and Hahn--Banach separation of any open convex set avoiding $S$ by half-spaces through $S$), $J_y$ cannot be disjoint from $S$: there exists $s_r \in J_y \cap S$, whence $b_C + \sum_{j=1}^r u_j(s_j) = y + u_r(s_r) \in C$. Applying this to $C_0$ gives $\sum_{j=1}^n u_j(s_j) \in K_0 = (C B_2^k)^m$, i.e.\ $\max_{1\le i\le m}\|\sum_j s_j A_{i,j}\|_2 \le C$.
 \end{proof}
 
@@ -210,7 +210,7 @@ For every integer $k \ge 1$ and real $p > 1$:
   \item For every $p > 3$ (in particular, at $p = p^*(k)$ for every $k \ge 7$, since $p^*(6) = 3$ and $p^*(k) > 3$ for $k \ge 7$), the fourth-order surplus
   \[
     A_\delta^{(k,p)}(\xi) - \exp\!\left(-\frac{I_k(p)}{8}(1+4\xi^2)\delta^2\right)
-    = \bigl(\Delta_0(k,p) + \Delta_2(k,p)\xi^2 + \Delta_4(k,p)\xi^4\bigr)\delta^4 + O(\delta^6)
+    = \bigl(\Delta_0(k,p) + \Delta_2(k,p)\xi^2 + \Delta_4(k,p)\xi^4\bigr)\delta^4 + o(\delta^4)
   \]
   has exact coefficients given in Proposition~\ref{prop:surplus}, all strictly positive at $p = p^*(k)$ for every $k \ge 7$.
   \item Consequently, the $\ell_\infty^m(\ell_2^k)$ Koml\'os constant satisfies
@@ -284,7 +284,7 @@ In particular, $\E[R^{-2}] = \frac{B(p+\frac{1}{2}, \frac{k-1}{2})}{B(p+\frac{3}
 \subsection{Exact Fourth-Order Surplus and Rigorous Asymptotic Limit}
 
 \begin{proposition}[Exact Fourth-Order Surplus Law]\label{prop:surplus}
-For every $k \ge 1$ and $p > 3$, expanding $A_\delta^{(k,p)}(\xi) - \exp(-\frac{I_k(p)}{8}(1+4\xi^2)\delta^2)$ at $\delta = 0$ yields $(\Delta_0 + \Delta_2\xi^2 + \Delta_4\xi^4)\delta^4 + O(\delta^6)$, where
+For every $k \ge 1$ and $p > 3$, expanding $A_\delta^{(k,p)}(\xi) - \exp(-\frac{I_k(p)}{8}(1+4\xi^2)\delta^2)$ at $\delta = 0$ yields $(\Delta_0 + \Delta_2\xi^2 + \Delta_4\xi^4)\delta^4 + o(\delta^4)$ (with $O(\delta^6)$ remainder for $p > 5$, where $\psi_\xi \in H_0^3$), where
 \begin{align*}
   \Delta_0(k,p) &= \frac{p(k+2p)\bigl(k - p^2 + 5p - 2\bigr)}{64(p-3)(p-1)^2}, \\
   \Delta_2(k,p) &= \frac{p(k+2p)\bigl(k(p^2-p-1) + p^3 + p^2 - 6p + 2\bigr)}{8(p-3)(p-2)(p-1)^2}, \\
@@ -294,10 +294,10 @@ For every $k \ge 7$, we have $p^*(k) = 1+\sqrt{1+k/2} > 3$ and $p^*(k)^2 = 2p^*(
 \end{proposition}
 \begin{proof}
 Write $\psi_\xi(x) = q_1^{(p)}(x)^{\frac{1}{2}+i\xi}$ in $k=1$. Since $p > 3$, $\psi_\xi \in H_0^2(-1,1)$ with $\psi_\xi(\pm 1) = \psi_\xi'(\pm 1) = 0$. Expanding $A_\eta^{(1,p)}(\xi) = \operatorname{Re}\langle \psi_\xi, \tau_\eta \psi_\xi\rangle_{L^2}$ to fourth order via integration by parts gives
-\[
+\begin{equation}\label{eq:fubini_4th}
   A_\eta^{(1,p)}(\xi)
-  = 1 - \frac{1}{2}\|\psi_\xi'\|_{L^2}^2 \eta^2 + \frac{1}{24}\|\psi_\xi''\|_{L^2}^2 \eta^4 + O(\eta^6).
-\]
+  = 1 - \frac{1}{2}\|\psi_\xi'\|_{L^2}^2 \eta^2 + \frac{1}{24}\|\psi_\xi''\|_{L^2}^2 \eta^4 + o(\eta^4).
+\end{equation}
 Direct Beta-integral evaluation of $\int_{-1}^1 (1-x^2)^{p-4} x^{2r}\,dx$ ($r \in \{0,1,2\}$) using $\frac{\psi_\xi'}{\psi_\xi} = (\frac{1}{2}+i\xi)\frac{-2px}{1-x^2}$ and $\frac{\psi_\xi''}{\psi_\xi} = (\frac{1}{2}+i\xi)\frac{-2p(1+x^2)}{(1-x^2)^2} + (\frac{1}{2}+i\xi)^2 \frac{4p^2 x^2}{(1-x^2)^2}$ gives the exact $k=1$ fourth-order expansion $\frac{1}{24}\|\psi_\xi''\|_{L^2}^2 = c_{4,0}^{(1)}(p) + c_{4,2}^{(1)}(p)\xi^2 + c_{4,4}^{(1)}(p)\xi^4$, where
 \begin{align*}
   c_{4,0}^{(1)}(p) &= \frac{p(p-2)(2p-1)(2p+1)}{128(p-3)(p-1)}, \\
@@ -346,15 +346,32 @@ Moreover, by $1 - s \le e^{-s}$, the integrand is uniformly dominated by the int
   \frac{e^{-\tau^2/8}}{\sqrt{2\pi}}\int_{-\infty}^\infty e^{-u^2/2}\cos(\xi \tau u)\,du
   = \exp\!\left(-\frac{1+4\xi^2}{8}\,\tau^2\right).
 \]
-Since $|A_\eta^{(1,p)}(\xi)| \le 1$, passing to any subsequence along which $\sqrt{k}\,R_k^2 \to \sqrt{2}$ a.s.\ and applying Bounded Convergence in \eqref{eq:fubini} proves $A_{t/(C\sqrt{k})}^{(k, p^*(k))}(\xi) \to \exp(-\frac{1+4\xi^2}{8}\frac{t^2}{C^2})$ for every $(t, \xi)$.
+Since $|A_\eta^{(1,p)}(\xi)| \le 1$, passing to any subsequence along which $\sqrt{k}\,R_k^2 \to \sqrt{2}$ a.s.\ and applying Bounded Convergence in \eqref{eq:fubini} proves $A_{\tau/\sqrt{k}}^{(k, p^*(k))}(\xi) \to \exp(-\frac{1+4\xi^2}{8}\tau^2)$ pointwise for every $(\tau, \xi) \in [0, 6/C]\times[-\Xi_0, \Xi_0]$. By Theorem~\ref{thm:hessian}, the family $(\tau, \xi) \mapsto A_{\tau/\sqrt{k}}^{(k, p^*(k))}(\xi)$ has uniformly bounded first and second derivatives on the compact rectangle $[0, 6/C]\times[-\Xi_0, \Xi_0]$ (since $I_k(p^*(k))/k \to 1$); hence by Arzel\`a--Ascoli the convergence is \emph{uniform} on $[0, 6/C]\times[-\Xi_0, \Xi_0]$.
 
-Finally, using the exact Plancherel identity $e^{-|L|/2} = \frac{1}{2\pi}\int_\R \frac{4}{1+4\xi^2} e^{i\xi L}\,d\xi$ (positive kernel $\frac{2}{\pi(1+4\xi^2)} > 0$) and the exact integral $\frac{1}{2\pi}\int_\R \frac{4}{1+4\xi^2} e^{-S(1+4\xi^2)}\,d\xi = \erfc(\sqrt{S})$, applying Bounded Convergence on $[0, 6] \times [-\Xi, \Xi]$ (noting $|A_\delta(\xi)| \le 1$ and $\int_{|\xi|>\Xi} \frac{2}{\pi(1+4\xi^2)}\,d\xi \to 0$ as $\Xi \to \infty$) yields
+We now establish the \emph{tensorized} lower bound over arbitrary $m \ge 1$ and arbitrary unit-norm block splits $v = (v_1,\dots,v_m) \in (\R^k)^m$ with $\sum_{i=1}^m |v_i|^2 = t^2$ (set $\delta_i := |v_i|/(C\sqrt{k})$, so $\sum_{i=1}^m \delta_i^2 = \frac{t^2}{C^2 k}$). Fix $\varepsilon \in (0, 1/2)$ and $\Xi_0 > 0$, and let $X_i := \frac{I_k(p^*(k))}{8}(1+4\xi^2)\delta_i^2$.
+\begin{enumerate}[label=(\arabic*), leftmargin=*, itemsep=2pt]
+  \item \emph{Universal Plancherel small-block bound:} Writing $A_{\delta_i}^{(k,p)}(\xi) = \operatorname{Re}\langle \psi_\xi, \tau_{\delta_i e_1}\psi_\xi\rangle_{L^2} = \int_{\R^k} |\widehat{\psi_\xi}(\omega)|^2 \cos(\delta_i \omega_1)\,d\omega$ (where $|\widehat{\psi_\xi}(\omega)|^2\,d\omega$ is a probability measure on $\R^k$ with $\int \omega_1^2|\widehat{\psi_\xi}(\omega)|^2\,d\omega = \|\partial_1\psi_\xi\|_{L^2}^2 = \frac{I_k(p)}{4}(1+4\xi^2)$) and using $\cos x \ge 1 - x^2/2$ for all $x \in \R$ gives $A_{\delta_i}^{(k,p)}(\xi) \ge 1 - X_i$ universally. Setting $\varepsilon_0 := \frac{\varepsilon}{1+\varepsilon}$, every $X \in [0, \varepsilon_0]$ satisfies $e^{-(1+\varepsilon)X} \le 1 - (1+\varepsilon)X + \frac{(1+\varepsilon)^2}{2}X^2 \le 1 - X$. Thus, letting $S_{\mathrm{small}} := \{i : X_i \le \varepsilon_0\}$, we obtain unconditionally for arbitrarily many small blocks:
+  \[
+    \prod_{i \in S_{\mathrm{small}}} A_{\delta_i}^{(k,p^*(k))}(\xi)
+    \;\ge\; \exp\!\left(-(1+\varepsilon)\sum_{i \in S_{\mathrm{small}}} X_i\right).
+  \]
+  \item \emph{Uniformly bounded number of large blocks:} For $S_{\mathrm{large}} := \{i : X_i > \varepsilon_0\}$, since $\sum_{i=1}^m X_i = \frac{I_k(p^*(k))}{k}\frac{(1+4\xi^2)t^2}{8C^2} \le M(\Xi_0)$ (for a constant $M(\Xi_0)$ independent of $m$ and $k \ge 1$), we have $|S_{\mathrm{large}}| \le N_{\max} := \lfloor M(\Xi_0)/\varepsilon_0 \rfloor$, independent of $m$ and $k$. Since $\exp(-\frac{1+4\xi^2}{8}\tau^2)$ is strictly positive on $[0, 6/C]\times[-\Xi_0,\Xi_0]$, the uniform convergence above yields $k_0(\varepsilon, \Xi_0)$ such that for all $k \ge k_0$ and all $(\tau, \xi) \in [0, 6/C]\times[-\Xi_0,\Xi_0]$,
+  \[
+    A_{\tau/\sqrt{k}}^{(k,p^*(k))}(\xi) \;\ge\; e^{-\varepsilon / N_{\max}} \exp\!\left(-\frac{1+4\xi^2}{8}\tau^2\right).
+  \]
+  Multiplying over the at most $N_{\max}$ indices $i \in S_{\mathrm{large}}$ and combining with $S_{\mathrm{small}}$ gives, uniformly over all $m \ge 1$, all $|\xi| \le \Xi_0$, and all unit-norm block splits $\sum_{i=1}^m |v_i|^2 = t^2$:
+  \[
+    A_{v/(C\sqrt{k})}(\xi)
+    = \prod_{i=1}^m A_{\delta_i}^{(k,p^*(k))}(\xi)
+    \;\ge\; e^{-\varepsilon} \exp\!\left(-(1+\varepsilon)\frac{I_k(p^*(k))}{k}\cdot\frac{1+4\xi^2}{8}\cdot\frac{t^2}{C^2}\right).
+  \]
+\end{enumerate}
+Integrating against the positive Laplace Plancherel kernel $\frac{2}{\pi(1+4\xi^2)}$ over $[-\Xi_0, \Xi_0]$ (using $|A_{v/(C\sqrt{k})}(\xi)| \le 1$ on $|\xi| > \Xi_0$ and $\int_{|\xi|>\Xi_0} \frac{2}{\pi(1+4\xi^2)}\,d\xi \le \frac{1}{\pi\Xi_0}$) and using $\frac{1}{2\pi}\int_\R \frac{4}{1+4\xi^2} e^{-S(1+4\xi^2)}\,d\xi = \erfc(\sqrt{S})$ gives, for all $k \ge k_0(\varepsilon, \Xi_0)$ and all $m \ge 1$,
 \[
-  \lim_{k\to\infty} \int_0^6 \left(\frac{1}{3} - \frac{t}{18}\right) \mathrm{OV}\!\left(q_k^{(p^*(k))}, \frac{t}{C\sqrt{k}}e_1\right) dt
-  \;\ge\;
-  \int_0^6 \left(\frac{1}{3} - \frac{t}{18}\right) \erfc\!\left(\frac{t}{\sqrt{8}\,C}\right) dt.
+  \inf_{\|v\|_2 = t} \mathrm{OV}\!\left(p_k, \frac{v}{C\sqrt{k}}\right)
+  \;\ge\; e^{-\varepsilon}\left[\erfc\!\left(\sqrt{(1+\varepsilon)\frac{I_k(p^*(k))}{k}}\,\frac{t}{\sqrt{8}\,C}\right) - \frac{1}{\pi\Xi_0}\right] - \frac{1}{\pi\Xi_0}.
 \]
-Because $\erfc(u)$ is strictly convex and decreasing on $[0,\infty)$ ($\erfc''(u) = \frac{4}{\sqrt{\pi}} u e^{-u^2} > 0$) and $w(t) = \frac{1}{3} - \frac{t}{18}$ is decreasing on $[0,6]$, Jensen's inequality guarantees that the cell-midpoint sum is a rigorous lower bound. Certificate~\texttt{C01} verifies that this lower bound strictly exceeds $\frac{2}{3}$ at $C = \frac{21968}{10000}$ (exact root $2.196738458\dots$ verified to $50$ digits in \texttt{mpmath}). By Lemma~\ref{lem:lift}(i), $K_{\ell_\infty^m(\ell_2^k)} \le 2.1968\sqrt{k}$ for all sufficiently large $k$.
+Because $\erfc(u)$ is strictly convex and decreasing on $[0,\infty)$ ($\erfc''(u) = \frac{4}{\sqrt{\pi}} u e^{-u^2} > 0$) and $w(t) = \frac{1}{3} - \frac{t}{18}$ is decreasing on $[0,6]$, Jensen's inequality guarantees that the cell-midpoint sum is a rigorous lower bound. Certificate~\texttt{C01} verifies that $\int_0^6 (\frac{1}{3} - \frac{t}{18})\erfc(\frac{t}{\sqrt{8}C})\,dt > \frac{2}{3}$ strictly at $C = \frac{21968}{10000}$ (margin $> 1.7\times 10^{-5}$; exact root $2.196738458\dots$ verified to $50$ digits in \texttt{mpmath}). Choosing $\varepsilon$ sufficiently small and $\Xi_0$ sufficiently large, for all $k \ge k_1$ the tensorized overlap strictly exceeds $\frac{2}{3}$ uniformly over all $m \ge 1$. By Lemma~\ref{lem:lift}(i), $K_{\ell_\infty^m(\ell_2^k)} \le 2.1968\sqrt{k}$ for all $k \ge k_1$.
 \end{proof}
 
 \begin{figure}[ht]
@@ -388,11 +405,17 @@ Integrating $t \in [0, A(u)]$ with $t = A s$ in $H_4^{(2)}(\delta) = \frac{48}{\
   = \frac{(2-\eta)^3(\eta^2 + 6\eta + 4)}{32}
   = 1 - \frac{5}{4}\eta^2 + \frac{5}{8}\eta^3 - \frac{1}{32}\eta^5,
 \]
-which satisfies $1 - \frac{5}{4}\eta^2 \le H_1^{(2)}(\eta) \le 1 - \frac{5}{4}\eta^2 + \frac{5}{8}\eta^3$ for all $\eta \in [0, 2]$ (since $\frac{\eta^3(20-\eta^2)}{32} \ge 0$ and $-\frac{1}{32}\eta^5 \le 0$). Taking Fubini expectations with $\E[R^{-2}]$ and $\E[R^{-3}]$ certifies all upper envelopes on $[0, 1/20]$ analytically. For the lower bound on $H_4^{(2)}(\delta)$ over $[0, 1/20]$, note that $H_1^{(2)}(\eta) = 1 - \frac{5}{4}\eta^2 + \frac{1}{2}\eta^3 + \frac{\eta^3(4-\eta^2)}{32} \ge 1 - \frac{5}{4}\eta^2 + \frac{1}{2}\eta^3$ for all $\eta \in [0, 2]$; taking Fubini expectation against $f_4(\theta) = \frac{256}{5\pi}\sin^6\theta\cos^2\theta$ (using $\E[R^{-2}] = \frac{8}{5}$ and $\E[R^{-3}] = \frac{256}{15\pi}$) yields
+which satisfies $1 - \frac{5}{4}\eta^2 \le H_1^{(2)}(\eta) \le 1 - \frac{5}{4}\eta^2 + \frac{5}{8}\eta^3$ for all $\eta \in [0, 2]$ (since $\frac{\eta^3(20-\eta^2)}{32} \ge 0$ and $-\frac{1}{32}\eta^5 \le 0$). Taking Fubini expectations with $\E[R^{-2}]$ and $\E[R^{-3}]$ certifies all upper envelopes on $[0, 1/20]$ analytically. For the lower bound on $H_4^{(2)}(\delta)$ over $[0, 1/20]$, note that $H_1^{(2)}(\eta) = 1 - \frac{5}{4}\eta^2 + \frac{1}{2}\eta^3 + \frac{\eta^3(4-\eta^2)}{32} \ge 1 - \frac{5}{4}\eta^2 + \frac{1}{2}\eta^3$ for all $\eta \in [0, 2]$. Writing $\phi := \arcsin(\delta/2) \le \frac{11}{20}\delta$, the indicator $\one_{\delta < 2R}$ restricts the Fubini integral against $f_4(\theta) = \frac{256}{5\pi}\sin^6\theta\cos^2\theta$ to $[\phi, \pi/2]$. On the excluded region $[0, \phi]$, the positive terms satisfy
 \[
-  H_4^{(2)}(\delta) \;\ge\; 1 - 2\delta^2 + \frac{128}{15\pi}\delta^3 \;\ge\; 1 - 2\delta^2 + 2\delta^4 \;\ge\; e^{-2\delta^2}
+  \frac{256}{5\pi}\int_0^\phi \sin^6\theta\cos^2\theta\!\left(1 + \frac{\delta^3}{2\sin^3\theta}\right) d\theta
+  \;\le\; \frac{256}{5\pi}\left(\frac{\phi^7}{7} + \frac{\delta^3\phi^4}{8}\right)
+  \;<\; 5\delta^7.
 \]
-for all $\delta \in [0, 1/20]$ (since $\frac{128}{15\pi} > 2.71 > 2\delta$ and $e^{-x} \le 1 - x + \frac{x^2}{2}$ for $x \ge 0$). On $[1/20, 1]$, adaptive pure-integer directed-rounding bisection (Certificate~\texttt{C03}) verifies the exact polynomial $H_3^{(2)}(\delta) = \frac{(2-\delta)^4(3\delta^3+24\delta^2+64\delta+32)}{512}$, the closed form $H_4^{(2)}$, and the monotone Fubini upper bound for $H_2^{(2)}$.
+Subtracting this excluded contribution from the full-interval expectation (with $\E[R^{-2}] = \frac{8}{5}$, $\E[R^{-3}] = \frac{256}{15\pi}$) yields
+\[
+  H_4^{(2)}(\delta) \;\ge\; 1 - 2\delta^2 + \frac{128}{15\pi}\delta^3 - 5\delta^7 \;\ge\; 1 - 2\delta^2 + 2\delta^4 \;\ge\; e^{-2\delta^2}
+\]
+for all $\delta \in [0, 1/20]$ (since $\frac{128}{15\pi} - 5\delta^4 > 2.71 > 2\delta$ and $e^{-x} \le 1 - x + \frac{x^2}{2}$ for $x \ge 0$). On $[1/20, 1]$, adaptive pure-integer directed-rounding bisection (Certificate~\texttt{C03}) verifies the exact polynomial $H_3^{(2)}(\delta) = \frac{(2-\delta)^4(3\delta^3+24\delta^2+64\delta+32)}{512}$, the closed form $H_4^{(2)}$, and the monotone Fubini upper bound for $H_2^{(2)}$.
 \end{proof}
 
 \section{Positive Gaussian Mixtures and Zero-Wrapping 2D Fourier Certification}
@@ -474,7 +497,7 @@ where the second bound uses $-\partial_{\delta\delta} G_k \le \frac{I_k}{4}(1+4\
 \[
   F(\eta) \;\ge\; F(\eta_i) + \frac{F(\eta_{i+1}) - F(\eta_i)}{h_\eta}(\eta - \eta_i) - \frac{5(1+4\xi_r^2)}{16}\,h_\eta^2.
 \]
-Integrating against $K_k(\delta_j, \eta)\,d\eta$ requires only the zero-th and first moments $M_0 = \int_{\eta_i}^{\eta_{i+1}} K_k\,d\eta$ and $M_1 = \int_{\eta_i}^{\eta_{i+1}} \eta K_k\,d\eta$, which have exact elementary primitives in $r = \delta_j/\eta = \sin\theta$, $c = \cos\theta$: for $k=3$, $M_0 = r_i^7 - r_{i+1}^7$ and $M_1 = \frac{7}{6}\delta_j(r_i^6 - r_{i+1}^6)$; for $k=2$, $M_0 = \frac{32}{5\pi}[G_2(\theta_i)-G_2(\theta_{i+1})]$ and $M_1 = \frac{32}{5\pi}\delta_j[H_{2,1}(\theta_i)-H_{2,1}(\theta_{i+1})]$ with $G_2(\theta) = \frac{5}{16}\theta - \frac{cr(15+10r^2+8r^4)}{48}$ and $H_{2,1}(\theta) = -\frac{c(15-10c^2+3c^4)}{15}$; for $k=4$, $M_0 = \frac{256}{5\pi}[G_4(\theta_i)-G_4(\theta_{i+1})]$ and $M_1 = \frac{256}{5\pi}\delta_j[H_{4,1}(\theta_i)-H_{4,1}(\theta_{i+1})]$ with $G_4(\theta) = \frac{5}{128}\theta - \frac{cr(15+10r^2+8r^4-48r^6)}{384}$ and $H_{4,1}(\theta) = -\frac{c^3(35-42c^2+15c^4)}{105}$. Each point value $F(\eta_i)$ is certified by the $C^2([0,1])$ composite midpoint rule under $u = (1-\eta_i/2)(1-y^2)$, which cancels the $y=0$ singularity of $g''(y)$ identically. Likewise, on $[0, \frac{1}{2a_{\min}}]$, Certificate~\texttt{C02} verifies $m(L) \le e^{-|L|/2}$ via adaptive bisection checking the monotone bracket $\sum_j c_j e^{-a_j L_a^2} \le e^{-L_b/2}$ on every subinterval $[L_a, L_b]$. Note also that for a product density $p = \bigotimes_{i=1}^m C^{-k} q_k^{(2)}(x_i/C)$ and any unit-norm block vector $v = (v_1,\dots,v_m)$ with $\sum_{i=1}^m |v_i|^2 = |s_1-s_2|^2$, multiplicativity $A_v(\xi) = \prod_{i=1}^m A_{|v_i|/C}^{(k,2)}(\xi)$ implies that \eqref{eq:gm_closed} tensorizes identically across all $m \ge 1$ whenever $|s_1 - s_2|/C \le d_{\max}(k)$.
+Integrating against $K_k(\delta_j, \eta)\,d\eta$ requires only the zero-th and first moments $M_0 = \int_{\eta_i}^{\eta_{i+1}} K_k\,d\eta$ and $M_1 = \int_{\eta_i}^{\eta_{i+1}} \eta K_k\,d\eta$, which have exact elementary primitives in $r = \delta_j/\eta = \sin\theta$, $c = \cos\theta$: for $k=3$, $M_0 = r_i^7 - r_{i+1}^7$ and $M_1 = \frac{7}{6}\delta_j(r_i^6 - r_{i+1}^6)$; for $k=2$, $M_0 = \frac{32}{5\pi}[G_2(\theta_i)-G_2(\theta_{i+1})]$ and $M_1 = \frac{32}{5\pi}\delta_j[H_{2,1}(\theta_i)-H_{2,1}(\theta_{i+1})]$ with $G_2(\theta) = \frac{5}{16}\theta - \frac{cr(15+10r^2+8r^4)}{48}$ and $H_{2,1}(\theta) = -\frac{c(15-10c^2+3c^4)}{15}$; for $k=4$, $M_0 = \frac{256}{5\pi}[G_4(\theta_i)-G_4(\theta_{i+1})]$ and $M_1 = \frac{256}{5\pi}\delta_j[H_{4,1}(\theta_i)-H_{4,1}(\theta_{i+1})]$ with $G_4(\theta) = \frac{5}{128}\theta - \frac{cr(15+10r^2+8r^4-48r^6)}{384}$ and $H_{4,1}(\theta) = -\frac{c^3(35-42c^2+15c^4)}{105}$. Each point value $F(\eta_i) = \int_0^1 g(y)\,dy$ is certified by the $N$-panel composite midpoint rule under the $C^2([0,1])$ substitution $u = U(1-y^2)$ ($U = 1-\eta_i/2$), where $g(y) = \frac{15}{4}Uy A(y)B(y)\cos(2\xi_r\log(B/A))$ with $A(y) = Uy^2(2-Uy^2)$ and $B(y) = A(y) + 2\eta_i U(1-y^2)$. Differentiating twice in $y$ cancels the factor $y^2$ identically, giving $g''(y) = \frac{T_1(y)\cos\phi + T_2(y)\sin\phi}{D(y)}$ with explicit odd polynomials $T_1$ (degree $13$) and $T_2$ (degree $11$) and strictly positive denominator $D(y) = (2-Uy^2)(2\eta_i(1-y^2)+y^2(2-Uy^2)) > 0$; thus the midpoint remainder on $[0,1]$ is rigorously bounded by $\frac{1}{24 N^3}\sum_{j=0}^{N-1} \sup_{y \in [j/N,(j+1)/N]} \frac{|T_1(y)| + |T_2(y)|}{D(y)}$. Likewise, on $[0, \frac{1}{2a_{\min}}]$, Certificate~\texttt{C02} verifies $m(L) \le e^{-|L|/2}$ via adaptive bisection checking the monotone bracket $\sum_j c_j e^{-a_j L_a^2} \le e^{-L_b/2}$ on every subinterval $[L_a, L_b]$. Note also that for a product density $p = \bigotimes_{i=1}^m C^{-k} q_k^{(2)}(x_i/C)$ and any unit-norm block vector $v = (v_1,\dots,v_m)$ with $\sum_{i=1}^m |v_i|^2 = |s_1-s_2|^2$, multiplicativity $A_v(\xi) = \prod_{i=1}^m A_{|v_i|/C}^{(k,2)}(\xi)$ implies that \eqref{eq:gm_closed} tensorizes identically across all $m \ge 1$ whenever $|s_1 - s_2|/C \le d_{\max}(k)$.
 
 Implemented in pure \texttt{int64\_t}/\texttt{\_\_int128} fixed-point arithmetic ($S=10^{12}$, zero floating-point types or math libraries, \texttt{src/cert\_fourier\_boxes.cpp}), Certificate~\texttt{C06} verifies all four continuum boxes with zero failures (Figure~\ref{fig:gm} and Table~\ref{tab:certs}). Combining \texttt{C02}, \texttt{C03}, \texttt{C06}, and the monotone Riemann integration of \eqref{eq:gm_closed} in \texttt{C04} yields $K_{\ell_\infty^m(\ell_2^2)} \le 8.29$, $K_{\ell_\infty^m(\ell_2^3)} \le 8.95$, and $K_{\ell_\infty^m(\ell_2^4)} \le 9.57$, proving Theorem~\ref{thm:op1}.
 
